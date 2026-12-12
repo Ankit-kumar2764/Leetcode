@@ -3,13 +3,13 @@ class Solution {
 public:
     int minSubArrayLen(int target, vector<int>& nums) {
         int n = nums.size();
-        int mini = INT_MAX;
+        int minlength = INT_MAX;
         int left=0;
            int sum=0;
         // for(int right= 0; right< n; right++) {
         //     sum+=nums[right];
         //         while(sum >= target) {
-        //             mini = min(mini,right- left+ 1);
+        //             minlength = min(minlength,right- left+ 1);
         //             sum=sum-nums[left];
         //             left++;
         //         }
@@ -19,7 +19,7 @@ public:
         while(right<n){
             sum+=nums[right];
             while(sum>=target){
-                mini=min(mini,right-left+1);
+                minlength=min(minlength,right-left+1);
                 sum=sum-nums[left];
                 left++;
             }
@@ -27,6 +27,6 @@ public:
         }
            
 
-        return mini == INT_MAX ? 0 : mini;
+        return minlength == INT_MAX ? 0 : minlength;
     }
 };
