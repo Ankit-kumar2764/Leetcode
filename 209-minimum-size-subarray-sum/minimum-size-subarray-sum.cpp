@@ -6,15 +6,26 @@ public:
         int mini = INT_MAX;
         int left=0;
            int sum=0;
-        for(int right= 0; right< n; right++) {
+        // for(int right= 0; right< n; right++) {
+        //     sum+=nums[right];
+        //         while(sum >= target) {
+        //             mini = min(mini,right- left+ 1);
+        //             sum=sum-nums[left];
+        //             left++;
+        //         }
+        //     }
+          
+        int right=0;
+        while(right<n){
             sum+=nums[right];
-                while(sum >= target) {
-                    mini = min(mini,right- left+ 1);
-                    sum=sum-nums[left];
-                    left++;
-                }
+            while(sum>=target){
+                mini=min(mini,right-left+1);
+                sum=sum-nums[left];
+                left++;
             }
-    
+            right++;
+        }
+           
 
         return mini == INT_MAX ? 0 : mini;
     }
